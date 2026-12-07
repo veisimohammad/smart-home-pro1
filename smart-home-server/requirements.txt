@@ -1,0 +1,7 @@
+# Core async WebSocket server runtime (ws:// and wss://)
+websockets>=12.0
+
+# Optional Raspberry Pi 3 Model B+ hardware drivers (uncomment on physical Pi)
+# RPi.GPIO>=0.7.1
+# smbus2>=0.4.3
+# pi-ina219>=1.4.0

@@ -1,0 +1,15 @@
+{
+  "host": "0.0.0.0",
+  "port": 8765,
+  "ws_path": "/ws",
+  "ping_interval_seconds": 20,
+  "ping_timeout_seconds": 20,
+  "heartbeat_timeout_seconds": 60,
+  "max_message_bytes": 262144,
+  "database_path": "smarthome.db",
+  "tls": {
+    "enabled": false,
+    "cert_file": "/etc/smarthome/server.crt",
+    "key_file": "/etc/smarthome/server.key"
+  }
+}

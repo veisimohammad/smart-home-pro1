@@ -1,0 +1,34 @@
+{
+  "mock_mode": true,
+  "controller": "Raspberry Pi 3 Model B+",
+  "mcp23017": {
+    "i2c_bus": 1,
+    "address": "0x20"
+  },
+  "relay_board": {
+    "channels": 16,
+    "active_low": true,
+    "enable_physical_outputs": false,
+    "safety_comment": "Verify opto-isolated relay polarity and 3.3V compatibility before setting enable_physical_outputs=true."
+  },
+  "power_monitor": {
+    "bcm_pin": 26,
+    "active_low": true,
+    "safety_comment": "Use a galvanically isolated AC optocoupler module. NEVER connect mains voltage to GPIO."
+  },
+  "battery_monitor": {
+    "i2c_address": "0x40",
+    "shunt_ohms": 0.1
+  },
+  "security_zones": [
+    { "id": "MAIN_ENTRANCE", "name": "Main Entrance", "enabled": true },
+    { "id": "LIVING_INTERIOR", "name": "Living Interior", "enabled": true },
+    { "id": "PERIMETER_WEST", "name": "West Perimeter", "enabled": true }
+  ],
+  "sensors": [
+    { "id": "sens_door_front", "name": "Front Door Contact", "type": "MAGNETIC_DOOR", "zone_id": "MAIN_ENTRANCE", "bcm_pin": 17, "pull_up": true, "active_high": true },
+    { "id": "sens_pir_foyer", "name": "Entry Foyer PIR", "type": "PIR_MOTION", "zone_id": "MAIN_ENTRANCE", "bcm_pin": 27, "pull_up": false, "active_high": true },
+    { "id": "sens_pir_living", "name": "Living Room PIR", "type": "PIR_MOTION", "zone_id": "LIVING_INTERIOR", "bcm_pin": 22, "pull_up": false, "active_high": true },
+    { "id": "sens_win_kit", "name": "Kitchen Window Contact", "type": "MAGNETIC_WINDOW", "zone_id": "PERIMETER_WEST", "bcm_pin": 6, "pull_up": true, "active_high": true }
+  ]
+}

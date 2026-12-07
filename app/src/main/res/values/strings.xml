@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Smart Home Pro</string>
+    <string name="app_brand_display">SMART HOME PRO</string>
+    <string name="app_tagline">Intelligent Living, Simplified.</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_rooms">اتاق‌ها</string>
+    <string name="nav_devices">دستگاه‌ها</string>
+    <string name="nav_security">امنیت</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="mock_mode_banner">حالت شبیه‌سازی آزمایشی — پاسخ‌های سخت‌افزاری شبیه‌سازی‌شده</string>
+    <string name="offline_banner">قطع ارتباط با سرور — نمایش آخرین وضعیت ذخیره‌شده. کنترل‌ها غیرفعال است.</string>
+    <string name="not_available">در دسترس نیست</string>
+    <string name="status_online">متصل</string>
+    <string name="status_offline">قطع ارتباط</string>
+    <string name="status_connecting">در حال اتصال</string>
+    <string name="status_reconnecting">تلاش مجدد</string>
+    <string name="status_auth_failed">خطای احراز هویت</string>
+    <string name="action_retry">تلاش مجدد</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_close">بستن</string>
+    <string name="action_acknowledge_alarm">تأیید و خاموش‌سازی هشدار</string>
+    <string name="action_arm_system">فعال‌سازی دزدگیر</string>
+    <string name="action_disarm_system">غیرفعال‌سازی</string>
+    <string name="action_all_lights_on">روشن کردن همه چراغ‌ها</string>
+    <string name="action_all_lights_off">خاموش کردن همه چراغ‌ها</string>
+    <string name="cd_app_logo">نشان SMART HOME PRO</string>
+    <string name="cd_notifications">اعلان‌ها</string>
+    <string name="cd_back">بازگشت</string>
+    <string name="cd_user_profile">حساب کاربری</string>
+    <string name="cd_add_room">افزودن اتاق جدید</string>
+    <string name="cd_add_scene">افزودن سناریوی جدید</string>
+    <string name="cd_edit_device">ویرایش دستگاه</string>
+</resources>

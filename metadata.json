@@ -1,0 +1,6 @@
+{
+  "name": "Smart Home Pro",
+  "description": "Intelligent Living, Simplified — Persian (fa-IR) RTL Android smart home automation, security, and power monitoring client using persistent WebSocket (WS/WSS) and a companion Raspberry Pi 3 B+ Python server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
