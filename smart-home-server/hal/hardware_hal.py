@@ -150,40 +150,80 @@ class RelayController:
         return "ON" if self.expander.read_channel(channel) else "OFF"
 
 
+
 class InputManager:
     """Reads digital inputs (magnetic reed contacts & 3.3V PIR motion sensors)."""
 
     def __init__(self, gpio: GPIOManager, sensor_defs: list[dict[str, Any]]) -> None:
         self.gpio = gpio
         self.sensor_defs = sensor_defs
+
         for s in sensor_defs:
             pin = int(s["bcm_pin"])
-            self.gpio.setup_input(pin, pull_up=bool(s.get("pull_up", True)))
+            self.gpio.setup_input(
+                pin,
+                pull_up=bool(s.get("pull_up", True))
+            )
+
+    def _read_sensor_state(self, sensor_id: str) -> tuple[Optional[bool], bool]:
+        """Return (triggered, online) for a sensor."""
+
+        sensor = next(
+            (s for s in self.sensor_defs if str(s["id"]) == str(sensor_id)),
+            None
+        )
+
+        if sensor is None:
+            return None, False
+
+        raw = self.gpio.read_input(int(sensor["bcm_pin"]))
+
+        # MOCK mode: sensor is simulated as inactive and online.
+        if raw is None:
+            if self.gpio.mock_mode:
+                return False, True
+            return None, False
+
+        active_high = bool(sensor.get("active_high", True))
+        triggered = raw if active_high else not raw
+
+        return triggered, True
+
+    def read_sensor(self, sensor_id: str) -> Optional[bool]:
+        """Read one sensor. Returns None if unknown or offline."""
+        triggered, online = self._read_sensor_state(sensor_id)
+
+        if not online:
+            return None
+
+        return triggered
 
     def read_all(self) -> list[dict[str, Any]]:
         now = _utc_now()
         results: list[dict[str, Any]] = []
+
         for s in self.sensor_defs:
-            raw = self.gpio.read_input(int(s["bcm_pin"]))
-            if raw is None:
-                triggered = False
-            else:
-                active_high = bool(s.get("active_high", True))
-                triggered = raw if active_high else (not raw)
+            sensor_id = str(s["id"])
+            triggered, online = self._read_sensor_state(sensor_id)
+
+            zone_id = s.get("zone_id", s.get("zone", "default"))
+
             results.append(
                 {
-                    "id": s["id"],
-                    "name": s["name"],
-                    "type": s["type"],
-                    "zone_id": s["zone_id"],
-                    "zone_name": s.get("zone_name", s["zone_id"]),
+                    "id": sensor_id,
+                    "name": s.get("name", sensor_id),
+                    "type": s.get("type", "UNKNOWN"),
+                    "zone_id": zone_id,
+                    "zone_name": s.get("zone_name", zone_id),
                     "gpio": f"GPIO{s['bcm_pin']}",
-                    "triggered": triggered,
-                    "online": True,
+                    "triggered": bool(triggered) if online else False,
+                    "online": online,
                     "last_updated": now,
                 }
             )
+
         return results
+
 
 
 class SecurityMonitor:
